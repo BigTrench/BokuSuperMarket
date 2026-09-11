@@ -1,6 +1,6 @@
-const mongoose = require('mongoose');
+const mongose = require('mongoose');
 
-const productSchema = new mongoose.Schema({
+const productSchema = new mongose.Schema({
     name: {
         type: String,
         required: true
@@ -29,4 +29,6 @@ const productSchema = new mongoose.Schema({
     timestamps: true //Date created and updated at
 });
 
-const Product = mongoose.model('Product', productSchema);
+const Product = mongose.model('Product', productSchema);
+
+module.exports = Product; //export the model to use it in other files
