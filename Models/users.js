@@ -19,13 +19,17 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+    HasAdminAccess: {
+        type: Boolean,
+        default: false
+    },
     phone: {
         type: String,
         required: true
     },
     role: {
         type: String,
-        enum: ['user', 'admin'],
+        enum: ['superadmin', 'storekeeper', 'salesperson'], // Define the allowed roles
         default: 'user'
     }
 }, {
@@ -35,3 +39,5 @@ const userSchema = new mongoose.Schema({
 
 //create model from schema
 const User = mongoose.model('User', userSchema);
+
+module.exports = User; //export the model to use it in other files
