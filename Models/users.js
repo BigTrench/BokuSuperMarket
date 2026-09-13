@@ -30,7 +30,7 @@ const userSchema = new mongoose.Schema({
     role: {
         type: String,
         enum: ['superadmin', 'storekeeper', 'salesperson'], // Define the allowed roles
-        default: 'user'
+        // default: 'user'
     }
 }, {
     timestamps: true //Date created and updated at

@@ -35,7 +35,7 @@ exports.updateProduct = async (req, res) => {
 exports.getAllProducts = async (req, res) => {
     try {
         const products = await product.find();
-        res.status(200).json(products);
+        res.status(200).json({ message: 'Products fetched successfully', products });
     }
     catch (error) {
         res.status(500).json({ message: 'Error fetching products', error: error.message });
@@ -50,7 +50,7 @@ exports.getProductById = async (req, res) => {
         if (!productById) {
             return res.status(404).json({ message: 'Product not found' });
         }
-        res.status(200).json(productById);
+        res.status(200).json({ message: 'Product fetched successfully', product: productById });
     }
     catch (error) {
         res.status(500).json({ message: 'Error fetching product', error: error.message });
