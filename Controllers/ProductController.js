@@ -1,13 +1,14 @@
 const product = require('../Models/Products');
 
+
 exports.createProduct = async (req, res) => {
     try {
-        if (!req.body.name || !req.body.size || !req.body.description || !req.body.price || !req.body.category || !req.body.quantity) {
+        if (!req.body.name || !req.body.size || !req.body.description || !req.body.price || !req.body.category || !req.body.quantity || !req.user.id) {
             return res.status(400).json({ message: 'All fields are required' });
         }
         
         const { name, size, description, price, category, quantity } = req.body;
-        const newProduct = new product({ name, size, description, price, category, quantity });
+        const newProduct = new product({ name, size, description, price, category, quantity, createdBy: req.user.id });
         await newProduct.save();
         res.status(201).json({ message: 'Product created successfully', product: newProduct });
     } catch (error) {

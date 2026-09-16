@@ -77,10 +77,63 @@ exports.loginUser = async (req, res) => {
         //const token = generateToken(existingUser); // Implement your token generation logic here
 
         const jwt = require('jsonwebtoken');
-        const token = jwt.sign({ id: existingUser._id, email: existingUser.email, name: existingUser.name }, process.env.JWT_SECRET, { expiresIn: '1h' });
+        const token = jwt.sign({ id: existingUser._id, email: existingUser.email, name: existingUser.name, role: existingUser.role, HasAdminAccess: existingUser.HasAdminAccess }, process.env.JWT_SECRET, { expiresIn: '1h' });
 
-        res.status(200).json({ message: 'Login successful', token });
+        res.status(200).json({ message: 'Login successful', token, role: existingUser.role });
     } catch (error) {
         res.status(500).json({ message: 'Error logging in', error: error.message });
+    }
+};
+
+//get all users
+exports.getAllUsers = async (req, res) => {
+    try {
+        const users = await user.find();
+        res.status(200).json({ message: 'Users fetched successfully', users });
+    } catch (error) {
+        res.status(500).json({ message: 'Error fetching users', error: error.message });
+    }
+};
+
+//get user by id
+exports.getUserById = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const userById = await user.findById(id);
+        if (!userById) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+        res.status(200).json({ message: 'User fetched successfully', user: userById });
+    } catch (error) {
+        res.status(500).json({ message: 'Error fetching user', error: error.message });
+    }
+};
+
+//update user
+exports.updateUser = async (req, res) => {
+    try {
+        const { id } = req.params; //where id is the user to be updated
+        const { name, email, password, gender, HasAdminAccess, phone, role } = req.body;
+        const updatedUser = await user.findByIdAndUpdate(id, { name, email, password, gender, HasAdminAccess, phone, role }, { new: true });
+        if (!updatedUser) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+        res.status(200).json({ message: 'User updated successfully', user: updatedUser });
+    } catch (error) {
+        res.status(500).json({ message: 'Error updating user', error: error.message });
+    }
+};
+
+//delete user
+exports.deleteUser = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const deletedUser = await user.findByIdAndDelete(id);
+        if (!deletedUser) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+        res.status(200).json({ message: 'User deleted successfully', user: deletedUser });
+    } catch (error) {
+        res.status(500).json({ message: 'Error deleting user', error: error.message });
     }
 };
