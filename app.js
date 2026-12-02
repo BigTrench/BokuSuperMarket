@@ -1,5 +1,7 @@
+
 const express = require('express');
 const dns = require('dns');
+
 
 dns.setDefaultResultOrder('ipv4first'); // Set the default result order to IPv4 first
 const app = express();
@@ -22,6 +24,8 @@ app.use('/users', userRoute); //use the user route for all requests starting wit
 const connectDB = require('./Config/databaseConfig');
 connectDB(); // Connect to MongoDB
 
-app.listen(process.env.PORT, () => {
-    console.log(`Server is running on port ${process.env.PORT}`);
+const PORT = process.env.PORT || 8000; // Use the port from environment variables or default to 8000
+
+app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
 });
